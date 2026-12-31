@@ -1,0 +1,11 @@
+# Settings for the library pipeline.
+# Paths and file names live here, not in the code, so the pipeline can be pointed
+# at next month's files by changing this file only.
+
+raw_dir: data/raw
+
+raw_files:
+  branches: branches.csv
+  members: members.csv
+  items: items.csv
+  loans: loans.csv
