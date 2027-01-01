@@ -1,11 +1,22 @@
 # Settings for the library pipeline.
-# Paths and file names live here, not in the code, so the pipeline can be pointed
+# Paths, file names and dates live here, not in the code, so the pipeline can be pointed
 # at next month's files by changing this file only.
 
 raw_dir: data/raw
+database: data/library.duckdb
+
+# Reference date for "overdue" figures: the latest date in the 2025 extract (see docs/decisions.md, D04)
+as_of_date: 2026-01-29
 
 raw_files:
   branches: branches.csv
   members: members.csv
   items: items.csv
   loans: loans.csv
+
+# Columns each raw file must have. Bronze stops if a file arrives with different columns.
+expected_columns:
+  branches: [branch_id, branch_name, area, opened_year]
+  members: [member_id, join_date, age_band, membership_type, home_branch_id, postcode]
+  items: [item_id, title, item_type, category, replacement_cost, home_branch_id]
+  loans: [loan_id, member_id, item_id, branch_id, loan_date, due_date, return_date, fine_charged]
