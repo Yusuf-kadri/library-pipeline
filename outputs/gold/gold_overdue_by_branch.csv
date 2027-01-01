@@ -1,0 +1,10 @@
+home_branch_id,branch_name,as_of_date,overdue_items,overdue_over_30_days,replacement_value_gbp,items_without_cost
+B01,Abbeygate,2026-01-29,45,23,694.27,0
+B02,Brookfield,2026-01-29,27,16,399.95,0
+B03,Castlemere,2026-01-29,45,14,694.69,1
+B04,Dunmore,2026-01-29,18,9,221.9,1
+B05,Elmstead,2026-01-29,36,16,560.25,0
+B06,Fairholme,2026-01-29,29,15,407.39,3
+B07,Greystone,2026-01-29,26,11,401.08,0
+B08,Harlow Green,2026-01-29,19,9,357.72,0
+Unknown,Unknown,2026-01-29,4,1,,4

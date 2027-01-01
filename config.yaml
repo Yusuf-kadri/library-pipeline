@@ -4,6 +4,7 @@
 
 raw_dir: data/raw
 database: data/library.duckdb
+gold_export_dir: outputs/gold   # gold tables are written here as CSV files for Tableau
 
 # Reference date for "overdue" figures: the latest date in the 2025 extract (see docs/decisions.md, D04)
 as_of_date: 2026-01-29

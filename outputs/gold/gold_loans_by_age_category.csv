@@ -1,0 +1,36 @@
+age_band,category,loans,share_of_age_band
+12-17,Children,127,0.1876
+12-17,Fiction,270,0.3988
+12-17,Film,151,0.223
+12-17,Non-fiction,94,0.1388
+12-17,Reference,30,0.0443
+12-17,Unknown,5,0.0074
+18-34,Children,26,0.0205
+18-34,Fiction,431,0.3396
+18-34,Film,309,0.2435
+18-34,Non-fiction,396,0.3121
+18-34,Reference,100,0.0788
+18-34,Unknown,7,0.0055
+35-59,Children,204,0.1198
+35-59,Fiction,471,0.2766
+35-59,Film,297,0.1744
+35-59,Non-fiction,580,0.3406
+35-59,Reference,142,0.0834
+35-59,Unknown,9,0.0053
+60+,Children,66,0.0511
+60+,Fiction,512,0.3966
+60+,Film,136,0.1053
+60+,Non-fiction,475,0.3679
+60+,Reference,97,0.0751
+60+,Unknown,5,0.0039
+Under 12,Children,686,0.686
+Under 12,Fiction,104,0.104
+Under 12,Film,105,0.105
+Under 12,Non-fiction,46,0.046
+Under 12,Reference,55,0.055
+Under 12,Unknown,4,0.004
+Unknown,Children,13,0.2167
+Unknown,Fiction,17,0.2833
+Unknown,Film,14,0.2333
+Unknown,Non-fiction,15,0.25
+Unknown,Reference,1,0.0167

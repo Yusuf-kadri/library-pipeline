@@ -46,3 +46,11 @@ would need and what the data can answer. Each question feeds one gold table.
 | D15 | The standard spellings for labels and the fine rule live in `config.yaml`. A date in an unknown format or a label with no standard spelling stops the pipeline | A new spelling next month is then added to the settings, not guessed by the code. Stopping is safer than loading a value nobody has checked |
 | D16 | A fine is only corrected when it matches the fine rule exactly (sign error or 100 times too large). Any other fine that differs from the rule is kept and noted in `fine_note` for review. An on-time return is never fined, even when the item type is unknown | I can explain every correction from the data, and anything unexpected is flagged rather than changed. The on-time rule came from a reconciliation gap (T33) |
 | D17 | Silver keeps `_source_file`, `_source_row` and `_batch_id` but drops the bronze load time | Each silver row can still be traced to its line in the raw file, and a re-run gives identical silver tables (T36) |
+
+## Gold design
+
+| ID | Decision | Why |
+|---|---|---|
+| D18 | Q4 counts an overdue item under the branch that owns it (its home branch), not the branch that lent it. Overdue means not returned and due before `as_of_date`; items more than 30 days overdue are counted separately | Q4 is about stock and replacement cost, which fall on the owning branch. The choice matters: 209 of the 249 overdue items were lent by a different branch (T43). The 30-day split shows which items are more likely lost without claiming they are |
+| D19 | Gold keeps loans with an unknown member or item, under "Unknown" | Every gold table then reconciles to silver (T39 to T44), and the dashboard can filter "Unknown" out where it gets in the way |
+| D20 | Gold tables are exported to `outputs/gold/` as CSV files only after every check has passed, and the CSVs are committed | Tableau never reads figures that failed a check, and every number on the dashboard can be traced to a file and column in the repo |

@@ -1,0 +1,97 @@
+month,branch_id,branch_name,area,loans,members_borrowing
+2025-01-01,B01,Abbeygate,North,101,81
+2025-01-01,B02,Brookfield,North,56,43
+2025-01-01,B03,Castlemere,East,90,71
+2025-01-01,B04,Dunmore,East,30,23
+2025-01-01,B05,Elmstead,South,61,44
+2025-01-01,B06,Fairholme,South,58,42
+2025-01-01,B07,Greystone,West,49,35
+2025-01-01,B08,Harlow Green,West,50,34
+2025-02-01,B01,Abbeygate,North,97,76
+2025-02-01,B02,Brookfield,North,45,38
+2025-02-01,B03,Castlemere,East,62,51
+2025-02-01,B04,Dunmore,East,32,27
+2025-02-01,B05,Elmstead,South,54,48
+2025-02-01,B06,Fairholme,South,47,37
+2025-02-01,B07,Greystone,West,44,41
+2025-02-01,B08,Harlow Green,West,44,33
+2025-03-01,B01,Abbeygate,North,109,79
+2025-03-01,B02,Brookfield,North,62,47
+2025-03-01,B03,Castlemere,East,68,51
+2025-03-01,B04,Dunmore,East,32,25
+2025-03-01,B05,Elmstead,South,43,36
+2025-03-01,B06,Fairholme,South,46,36
+2025-03-01,B07,Greystone,West,46,38
+2025-03-01,B08,Harlow Green,West,52,37
+2025-04-01,B01,Abbeygate,North,97,79
+2025-04-01,B02,Brookfield,North,59,44
+2025-04-01,B03,Castlemere,East,69,48
+2025-04-01,B04,Dunmore,East,27,19
+2025-04-01,B05,Elmstead,South,54,44
+2025-04-01,B06,Fairholme,South,58,41
+2025-04-01,B07,Greystone,West,36,30
+2025-04-01,B08,Harlow Green,West,60,44
+2025-05-01,B01,Abbeygate,North,108,79
+2025-05-01,B02,Brookfield,North,77,57
+2025-05-01,B03,Castlemere,East,72,58
+2025-05-01,B04,Dunmore,East,43,29
+2025-05-01,B05,Elmstead,South,62,52
+2025-05-01,B06,Fairholme,South,48,41
+2025-05-01,B07,Greystone,West,43,33
+2025-05-01,B08,Harlow Green,West,38,30
+2025-06-01,B01,Abbeygate,North,110,75
+2025-06-01,B02,Brookfield,North,56,44
+2025-06-01,B03,Castlemere,East,72,50
+2025-06-01,B04,Dunmore,East,37,30
+2025-06-01,B05,Elmstead,South,43,35
+2025-06-01,B06,Fairholme,South,37,31
+2025-06-01,B07,Greystone,West,35,30
+2025-06-01,B08,Harlow Green,West,52,36
+2025-07-01,B01,Abbeygate,North,159,112
+2025-07-01,B02,Brookfield,North,80,58
+2025-07-01,B03,Castlemere,East,133,77
+2025-07-01,B04,Dunmore,East,52,35
+2025-07-01,B05,Elmstead,South,96,70
+2025-07-01,B06,Fairholme,South,77,57
+2025-07-01,B07,Greystone,West,64,44
+2025-07-01,B08,Harlow Green,West,60,42
+2025-08-01,B01,Abbeygate,North,170,103
+2025-08-01,B02,Brookfield,North,75,51
+2025-08-01,B03,Castlemere,East,103,69
+2025-08-01,B04,Dunmore,East,51,39
+2025-08-01,B05,Elmstead,South,65,46
+2025-08-01,B06,Fairholme,South,79,48
+2025-08-01,B07,Greystone,West,58,42
+2025-08-01,B08,Harlow Green,West,58,38
+2025-09-01,B01,Abbeygate,North,97,77
+2025-09-01,B02,Brookfield,North,65,48
+2025-09-01,B03,Castlemere,East,81,59
+2025-09-01,B04,Dunmore,East,32,24
+2025-09-01,B05,Elmstead,South,59,48
+2025-09-01,B06,Fairholme,South,41,33
+2025-09-01,B07,Greystone,West,50,38
+2025-09-01,B08,Harlow Green,West,47,35
+2025-10-01,B01,Abbeygate,North,128,92
+2025-10-01,B02,Brookfield,North,58,43
+2025-10-01,B03,Castlemere,East,69,51
+2025-10-01,B04,Dunmore,East,27,21
+2025-10-01,B05,Elmstead,South,55,50
+2025-10-01,B06,Fairholme,South,45,38
+2025-10-01,B07,Greystone,West,59,45
+2025-10-01,B08,Harlow Green,West,36,27
+2025-11-01,B01,Abbeygate,North,116,82
+2025-11-01,B02,Brookfield,North,57,44
+2025-11-01,B03,Castlemere,East,88,67
+2025-11-01,B04,Dunmore,East,39,32
+2025-11-01,B05,Elmstead,South,57,44
+2025-11-01,B06,Fairholme,South,57,41
+2025-11-01,B07,Greystone,West,54,40
+2025-11-01,B08,Harlow Green,West,42,35
+2025-12-01,B01,Abbeygate,North,89,68
+2025-12-01,B02,Brookfield,North,46,37
+2025-12-01,B03,Castlemere,East,57,43
+2025-12-01,B04,Dunmore,East,22,18
+2025-12-01,B05,Elmstead,South,43,38
+2025-12-01,B06,Fairholme,South,44,38
+2025-12-01,B07,Greystone,West,38,31
+2025-12-01,B08,Harlow Green,West,51,36
