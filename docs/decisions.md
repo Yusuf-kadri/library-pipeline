@@ -38,3 +38,11 @@ would need and what the data can answer. Each question feeds one gold table.
 | D12 | Blank fines on returned loans become £0; blank fines on unreturned loans stay empty | T20 |
 | D13 | Loans with a return date before the loan date get the status "return date invalid" and are left out of lateness (Q3) and overdue (Q4) figures | T15 |
 | D14 | Loans whose member or item is missing from the master tables are kept, with details set to "Unknown" and flagged, so loan totals still reconcile | T13 |
+
+## Silver design
+
+| ID | Decision | Why |
+|---|---|---|
+| D15 | The standard spellings for labels and the fine rule live in `config.yaml`. A date in an unknown format or a label with no standard spelling stops the pipeline | A new spelling next month is then added to the settings, not guessed by the code. Stopping is safer than loading a value nobody has checked |
+| D16 | A fine is only corrected when it matches the fine rule exactly (sign error or 100 times too large). Any other fine that differs from the rule is kept and noted in `fine_note` for review. An on-time return is never fined, even when the item type is unknown | I can explain every correction from the data, and anything unexpected is flagged rather than changed. The on-time rule came from a reconciliation gap (T33) |
+| D17 | Silver keeps `_source_file`, `_source_row` and `_batch_id` but drops the bronze load time | Each silver row can still be traced to its line in the raw file, and a re-run gives identical silver tables (T36) |

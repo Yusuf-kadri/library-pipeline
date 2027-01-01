@@ -1,6 +1,7 @@
 """Run the library pipeline from start to finish: python run_pipeline.py"""
 from src.bronze import build_bronze, check_bronze
 from src.common import load_config, connect
+from src.silver import build_silver, check_silver, silver_summary
 
 
 def report(layer, results):
@@ -20,6 +21,13 @@ def main():
     for table, rows in build_bronze(con, config).items():
         print(f"  loaded {table}: {rows:,} rows")
     report("Bronze", check_bronze(con, config))
+
+    print("Silver")
+    for table, rows in build_silver(con, config).items():
+        print(f"  built {table}: {rows:,} rows")
+    report("Silver", check_silver(con, config))
+    for item, value in silver_summary(con).items():
+        print(f"  {item}: {value}")
 
     con.close()
     print("Done")

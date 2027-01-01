@@ -20,3 +20,43 @@ expected_columns:
   members: [member_id, join_date, age_band, membership_type, home_branch_id, postcode]
   items: [item_id, title, item_type, category, replacement_cost, home_branch_id]
   loans: [loan_id, member_id, item_id, branch_id, loan_date, due_date, return_date, fine_charged]
+
+# Standard spellings for label columns. Keys are written in lower case with spaces trimmed;
+# silver looks values up in the same form. A value not listed here stops the pipeline,
+# so a new spelling next month is added here rather than guessed.
+label_maps:
+  age_band:
+    under 12: Under 12
+    <12: Under 12
+    12-17: 12-17
+    12 - 17: 12-17
+    12 to 17: 12-17
+    18-34: 18-34
+    18 - 34: 18-34
+    18 to 34: 18-34
+    35-59: 35-59
+    35 - 59: 35-59
+    35 to 59: 35-59
+    60+: 60+
+    60 plus: 60+
+  category:
+    fiction: Fiction
+    non-fiction: Non-fiction
+    non fiction: Non-fiction
+    nonfiction: Non-fiction
+    children: Children
+    children's: Children
+    childrens: Children
+    reference: Reference
+    ref.: Reference
+    film: Film
+    films: Film
+
+# The library's fine rule, worked out from the data (test log T16 to T18)
+fine_rules:
+  per_day:
+    Book: 0.20
+    Audiobook: 0.20
+    DVD: 1.00
+  cap: 10.00
+  fine_free_categories: [Children]

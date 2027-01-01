@@ -25,7 +25,7 @@ Settings (file paths, the as-of date, expected columns) are in `config.yaml`.
 | `data/raw/` | The generated files, as delivered, with their data dictionary |
 | `config.yaml` | Paths, file names, dates and expected columns |
 | `run_pipeline.py` | Runs every layer in order and stops if a check fails |
-| `src/` | One module per layer (`bronze.py`, then `silver.py` and `gold.py`) and shared helpers |
+| `src/` | One module per layer (`bronze.py`, `silver.py`, then `gold.py`) and shared helpers |
 | `tests/` | Automated tests (pytest) |
 | `notebooks/01_profile.ipynb` | Profiling of the raw files before the pipeline was built |
 | `docs/decisions.md` | Business questions and the decisions behind the pipeline |
@@ -33,4 +33,4 @@ Settings (file paths, the as-of date, expected columns) are in `config.yaml`.
 
 ## Status
 
-Bronze layer built and tested. Silver and gold in progress.
+Bronze and silver layers built and tested. Gold in progress.
