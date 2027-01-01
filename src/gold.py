@@ -18,12 +18,13 @@ GOLD_TABLES = {
         ORDER BY month, branch_id
     """,
 
-    # Q2 Borrowing patterns: loans by age band and category, with each category's share of the age band
+    # Q2 Borrowing patterns: loans by age band and category, with each category's share of the age band.
+    # Ratios here and in Q3 are stored unrounded; the dashboard rounds them once, for display (D21).
     "gold_loans_by_age_category": """
         SELECT COALESCE(m.age_band, 'Unknown') AS age_band,
                l.category,
                COUNT(*) AS loans,
-               ROUND(COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY COALESCE(m.age_band, 'Unknown')), 4) AS share_of_age_band
+               COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY COALESCE(m.age_band, 'Unknown')) AS share_of_age_band
         FROM silver_loans l
         LEFT JOIN silver_members m USING (member_id)
         GROUP BY COALESCE(m.age_band, 'Unknown'), l.category
@@ -35,8 +36,8 @@ GOLD_TABLES = {
         SELECT b.branch_id, b.branch_name, l.item_type,
                COUNT(*) AS returned_loans,
                COUNT(*) FILTER (WHERE l.is_late) AS late_returns,
-               ROUND(COUNT(*) FILTER (WHERE l.is_late) / COUNT(*), 4) AS late_rate,
-               ROUND(AVG(l.days_late) FILTER (WHERE l.is_late), 1) AS avg_days_late,
+               COUNT(*) FILTER (WHERE l.is_late) / COUNT(*) AS late_rate,
+               AVG(l.days_late) FILTER (WHERE l.is_late) AS avg_days_late,
                ROUND(SUM(l.fine_charged), 2) AS fines_gbp
         FROM silver_loans l
         JOIN silver_branches b USING (branch_id)
@@ -111,6 +112,9 @@ def check_gold(con, config):
     bad_share = q("""SELECT COUNT(*) FROM (SELECT age_band, SUM(share_of_age_band) AS total
                      FROM gold_loans_by_age_category GROUP BY 1) WHERE ABS(total - 1) > 0.001""")
     results.append(("Q2: category shares add up to 100% in every age band", bad_share == 0, f"{bad_share} age bands off"))
+    rounded_share = q("""SELECT COUNT(*) FROM (SELECT share_of_age_band, loans / SUM(loans) OVER (PARTITION BY age_band) AS exact
+                         FROM gold_loans_by_age_category) WHERE ABS(share_of_age_band - exact) > 1e-9""")
+    results.append(("Q2: shares stored exactly, not rounded (D21)", rounded_share == 0, f"{rounded_share} shares rounded"))
 
     returned, late, fines = con.execute("""SELECT COUNT(*), COUNT(*) FILTER (WHERE is_late), ROUND(SUM(fine_charged), 2)
                                            FROM silver_loans WHERE return_status = 'returned'""").fetchone()
@@ -121,6 +125,9 @@ def check_gold(con, config):
     results.append(("Q3: fines match silver", abs(g_fines - fines) < 0.01, f"gold £{g_fines:,.2f}, silver £{fines:,.2f}"))
     bad_rate = q("SELECT COUNT(*) FROM gold_returns_by_branch_type WHERE late_rate < 0 OR late_rate > 1")
     results.append(("Q3: late rates between 0 and 1", bad_rate == 0, f"{bad_rate} rows"))
+    rounded_rate = q("""SELECT COUNT(*) FROM gold_returns_by_branch_type
+                        WHERE ABS(late_rate - late_returns / returned_loans) > 1e-9""")
+    results.append(("Q3: late rates stored exactly, not rounded (D21)", rounded_rate == 0, f"{rounded_rate} rates rounded"))
 
     overdue, value = con.execute(f"""SELECT COUNT(*), ROUND(SUM(i.replacement_cost), 2) FROM silver_loans l
                                      LEFT JOIN silver_items i USING (item_id)

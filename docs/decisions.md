@@ -54,3 +54,11 @@ would need and what the data can answer. Each question feeds one gold table.
 | D18 | Q4 counts an overdue item under the branch that owns it (its home branch), not the branch that lent it. Overdue means not returned and due before `as_of_date`; items more than 30 days overdue are counted separately | Q4 is about stock and replacement cost, which fall on the owning branch. The choice matters: 209 of the 249 overdue items were lent by a different branch (T43). The 30-day split shows which items are more likely lost without claiming they are |
 | D19 | Gold keeps loans with an unknown member or item, under "Unknown" | Every gold table then reconciles to silver (T39 to T44), and the dashboard can filter "Unknown" out where it gets in the way |
 | D20 | Gold tables are exported to `outputs/gold/` as CSV files only after every check has passed, and the CSVs are committed | Tableau never reads figures that failed a check, and every number on the dashboard can be traced to a file and column in the repo |
+| D21 | Ratios (Q2 shares, Q3 late rates and average days late) are stored unrounded in gold. Money keeps 2 decimals. Rounding happens once, on the dashboard | When I checked the dashboard against gold, 2 of the 35 Q2 cells were 0.1 points out. 309 of 1,269 loans is 24.3499%, so 18-34 Film should show 24.3%, but gold had already rounded it to 0.2435 and Tableau rounded that again to 24.4% (T48). Pennies are exact, so money is safe at 2 decimals. A check now fails if a ratio is rounded in gold (T49) |
+
+## Dashboard design
+
+| ID | Decision | Why |
+|---|---|---|
+| D22 | Each gold table is its own data source in Tableau, not joined to the others | The four tables are at different levels (branch and month, age band and category, branch and item type, branch). Joining them would repeat rows and inflate every total |
+| D23 | The Q3 late rate on the dashboard is calculated from the counts, `SUM([Late Returns]) / SUM([Returned Loans])`, and the gold `late_rate` column is hidden in Tableau | `late_rate` is a rate per branch and item type. Added up across item types it gives Fairholme 78.8%, and averaged it gives 13.4% overall instead of 15.9%. Working from the counts gives the right rate at any level. I hid the column after it ended up in a tooltip by mistake (T48) |

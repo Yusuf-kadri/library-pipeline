@@ -115,3 +115,14 @@ def test_a_loan_moved_to_the_wrong_branch_is_caught(con, config):
     con.execute("UPDATE gold_loans_by_branch_month SET loans = loans + 1 WHERE branch_id = 'B02' AND month = DATE '2025-01-01'")
     failed = [check for check, passed, _ in check_gold(con, config) if not passed]
     assert failed == ["Q1: loans per branch match a direct count from bronze"]
+
+
+def test_rounded_shares_are_caught(con, config):
+    """Rounding in gold and again in Tableau showed 18-34 Film as 24.4% instead of 24.3% (T48).
+    Shares rounded to 4 decimals still add up to 100%, so only the exactness check catches this."""
+    build_bronze(con, config)
+    build_silver(con, config)
+    build_gold(con, config)
+    con.execute("UPDATE gold_loans_by_age_category SET share_of_age_band = ROUND(share_of_age_band, 4)")
+    failed = [check for check, passed, _ in check_gold(con, config) if not passed]
+    assert failed == ["Q2: shares stored exactly, not rounded (D21)"]
