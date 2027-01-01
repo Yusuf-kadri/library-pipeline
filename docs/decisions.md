@@ -1,0 +1,40 @@
+# Decisions
+
+The business questions the pipeline answers, and the decisions behind it. Check IDs (T..) refer to
+`docs/test_log.md`; evidence for the data decisions is in `notebooks/01_profile.ipynb`.
+
+## Business questions
+
+No case questions were provided with the data, so these were set to match what a library service manager
+would need and what the data can answer. Each question feeds one gold table.
+
+| ID | Question | Gold table |
+|---|---|---|
+| Q1 | Demand: how many loans does each branch make each month? | `gold_loans_by_branch_month` |
+| Q2 | Borrowing patterns: what does each age group borrow? | `gold_loans_by_age_category` |
+| Q3 | Returns: how often are items returned late, and how much is fined, by branch and item type? | `gold_returns_by_branch_type` |
+| Q4 | Stock at risk: how many items are still out and overdue at the as-of date, and what would they cost to replace? | `gold_overdue_by_branch` |
+
+## Tool and design
+
+| ID | Decision | Why |
+|---|---|---|
+| D01 | Python and DuckDB, with one database file holding bronze, silver and gold tables | I wanted a setup with no server to run, where I can check every table with plain SQL. DuckDB gives me that in a single file. I didn't use dbt: for a pipeline this size, the extra setup and debugging isn't worth it |
+| D02 | Paths, file names and dates are kept in `config.yaml`, not in the code | So the pipeline can be pointed at next month's files by changing settings only |
+| D03 | Every table is rebuilt from scratch on each run | Running the pipeline twice gives the same result |
+| D04 | `as_of_date` = 29 January 2026, the latest date in the data (T21) | The extract has no date of its own, and "overdue" (Q4) needs a reference date. Kept in `config.yaml` so it can change next month |
+| D05 | Bronze keeps every value as text, exactly as delivered (blanks stay blank), and adds four load columns: `_source_file`, `_source_row`, `_batch_id` (a fingerprint of the file) and `_loaded_at` | Bronze is the untouched record of what arrived. Any silver row can be traced to its file and line, and the fingerprint shows whether a re-run used the same files |
+| D06 | The columns each file must have are listed in `config.yaml`; bronze stops if a file arrives with different columns | Layouts can change between exports (the generator produces five layouts, e.g. `branch` instead of `branch_id`). Stopping is safer than loading the wrong columns |
+
+## Data decisions
+
+| ID | Decision | Evidence |
+|---|---|---|
+| D07 | Drop exact duplicate rows in loans and members | T03 |
+| D08 | Standardise member join dates and postcodes before removing duplicates, so near-duplicates are caught | T04 |
+| D09 | Parse the three date formats explicitly; slash dates as day first | T05 to T07, T14 |
+| D10 | Trim and upper-case `branch_id`; map category and age band spellings to their standard values | T08, T13 |
+| D11 | Correct the 6 negative fines (absolute value) and the 3 fines 100 times too large (divide by 100), and flag all 9 | T12, T16 to T19 |
+| D12 | Blank fines on returned loans become £0; blank fines on unreturned loans stay empty | T20 |
+| D13 | Loans with a return date before the loan date get the status "return date invalid" and are left out of lateness (Q3) and overdue (Q4) figures | T15 |
+| D14 | Loans whose member or item is missing from the master tables are kept, with details set to "Unknown" and flagged, so loan totals still reconcile | T13 |
